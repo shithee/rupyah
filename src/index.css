@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+
+  --color-brand-50: #f1efff;
+  --color-brand-100: #e4e0ff;
+  --color-brand-200: #cac2ff;
+  --color-brand-300: #a897ff;
+  --color-brand-400: #8a6bff;
+  --color-brand-500: #6952f2;
+  --color-brand-600: #5a3fe0;
+  --color-brand-700: #4c32c4;
+  --color-brand-800: #3f2aa0;
+  --color-brand-900: #332381;
+
+  /* neutral, near-black app surfaces — not tinted purple */
+  --color-ink: #0a0a0b;
+  --color-ink-soft: #78787f;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f4f5;
+  --color-line: #e8e8ea;
+
+  --color-card-dark: #121214;
+  --color-key-dark: #1c1c1f;
+  --color-line-dark: #232327;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply bg-white text-[#0a0a0b] dark:bg-black dark:text-[#f2f2f3] font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-300/40;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
