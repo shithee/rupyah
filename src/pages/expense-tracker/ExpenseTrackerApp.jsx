@@ -48,7 +48,7 @@ function TotalSpendBar() {
   const overBudget = hasBudget && total > settings.budgetAmount;
 
   return (
-    <div className="absolute inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 border-t border-line bg-white/95 px-5 py-2.5 backdrop-blur dark:border-line-dark dark:bg-black/95 lg:hidden">
+    <div className="flex-shrink-0 border-t border-line bg-white px-5 py-2.5 dark:border-line-dark dark:bg-black lg:hidden">
       <div className="flex items-baseline justify-between">
         <span className="text-xs font-medium text-ink-soft">This cycle</span>
         <span className="text-sm font-bold text-ink dark:text-white">
@@ -90,12 +90,7 @@ function AppChrome() {
       <TopBar />
       <DesktopNav />
       <IOSInstallHint />
-      <div
-        ref={scrollRef}
-        className={`flex-1 overflow-y-auto ${
-          showTotalBar ? "pb-[calc(10rem+env(safe-area-inset-bottom))]" : "pb-[calc(6rem+env(safe-area-inset-bottom))]"
-        } lg:pb-10`}
-      >
+      <div ref={scrollRef} className="flex-1 overflow-y-auto pb-6 lg:pb-10">
         <div className="lg:mx-auto lg:w-full lg:max-w-3xl lg:px-8 lg:py-6">
           <Routes>
             <Route index element={<History />} />

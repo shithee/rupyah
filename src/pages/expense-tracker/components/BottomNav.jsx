@@ -8,7 +8,7 @@ const TABS = [
 
 export default function BottomNav() {
   return (
-    <div className="absolute bottom-0 left-0 right-0 lg:hidden">
+    <div className="flex-shrink-0 lg:hidden">
       <div className="relative border-t border-line dark:border-line-dark bg-white dark:bg-black px-10 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2">
         <div className="grid grid-cols-3 items-center">
           <NavTab {...TABS[0]} />
