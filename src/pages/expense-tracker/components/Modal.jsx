@@ -4,7 +4,7 @@ export default function Modal({ title, onClose, children }) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center">
       <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
-      <div className="relative w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white dark:bg-card-dark p-5 max-h-[85vh] overflow-y-auto">
+      <div className="relative w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white dark:bg-card-dark p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] max-h-[85vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-3">
           <h2 className="text-lg font-bold text-ink dark:text-white">{title}</h2>
           <button

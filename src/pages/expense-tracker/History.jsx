@@ -54,7 +54,7 @@ export default function History() {
   return (
     <div className="space-y-6 px-5 py-5 lg:px-0">
       {formMode && (
-        <div className="fixed inset-0 z-20 flex flex-col bg-white dark:bg-black lg:static lg:z-auto lg:mb-2 lg:flex-none lg:rounded-2xl lg:border lg:border-line lg:shadow-sm lg:dark:border-line-dark">
+        <div className="fixed inset-0 z-20 flex flex-col bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] dark:bg-black lg:static lg:z-auto lg:mb-2 lg:flex-none lg:rounded-2xl lg:border lg:border-line lg:p-0 lg:shadow-sm lg:dark:border-line-dark">
           <AddExpense />
         </div>
       )}

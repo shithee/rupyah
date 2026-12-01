@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { ExpenseProvider, useExpenses } from "./context/ExpenseContext";
 import { SyncProvider } from "./context/SyncContext";
@@ -75,6 +75,15 @@ function TotalSpendBar() {
 function AppChrome() {
   const location = useLocation();
   const showTotalBar = location.pathname === "/app";
+  const scrollRef = useRef(null);
+
+  // The scroll container is shared across routes (only its children swap), so
+  // without this, switching tabs keeps whatever scroll offset the previous
+  // page was left at — e.g. opening Analytics after scrolling partway down
+  // the expense list lands already scrolled past its own header content.
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [location.pathname]);
 
   return (
     <Frame>
@@ -82,6 +91,7 @@ function AppChrome() {
       <DesktopNav />
       <IOSInstallHint />
       <div
+        ref={scrollRef}
         className={`flex-1 overflow-y-auto ${
           showTotalBar ? "pb-[calc(10rem+env(safe-area-inset-bottom))]" : "pb-[calc(6rem+env(safe-area-inset-bottom))]"
         } lg:pb-10`}

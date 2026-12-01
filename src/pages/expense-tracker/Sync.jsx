@@ -205,7 +205,7 @@ export default function Sync() {
   const [scanTarget, setScanTarget] = useState(null); // null | "offer" | "answer"
 
   return (
-    <div className="fixed inset-0 z-20 flex flex-col overflow-y-auto bg-white dark:bg-black lg:static lg:z-auto lg:flex-none lg:bg-transparent lg:dark:bg-transparent">
+    <div className="fixed inset-0 z-20 flex flex-col overflow-y-auto bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] dark:bg-black lg:static lg:z-auto lg:flex-none lg:bg-transparent lg:p-0 lg:dark:bg-transparent">
       <div className="flex items-center gap-2 px-4 pt-4 lg:px-0 lg:pt-0">
         <button
           onClick={() => navigate(-1)}

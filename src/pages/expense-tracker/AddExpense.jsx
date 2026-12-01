@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Calendar, Trash2, Undo2 } from "lucide-react";
 import { useExpenses } from "./context/ExpenseContext";
@@ -29,7 +29,6 @@ export default function AddExpense() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { categories, expenses, settings, addExpense, updateExpense, deleteExpense } = useExpenses();
-  const dateInputRef = useRef(null);
 
   const editing = useMemo(() => expenses.find((e) => e.id === id), [expenses, id]);
   const isEdit = Boolean(editing);
@@ -163,36 +162,26 @@ export default function AddExpense() {
               Yesterday
             </button>
             <div className="relative flex-shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  const el = dateInputRef.current;
-                  if (!el) return;
-                  if (typeof el.showPicker === "function") {
-                    try {
-                      el.showPicker();
-                      return;
-                    } catch {
-                      // fall through to focus
-                    }
-                  }
-                  el.focus();
-                }}
-                className={`flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors ${
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors ${
                   !isToday && !isYesterday ? "border-ink bg-ink text-white dark:border-white dark:bg-white dark:text-ink" : "border-transparent bg-surface-muted dark:bg-key-dark text-ink-soft"
                 }`}
               >
                 <Calendar className="h-4 w-4" strokeWidth={2} />
                 {!isToday && !isYesterday ? date : "Pick date"}
-              </button>
+              </div>
+              {/* The real, invisible input sits on top so taps land on it directly —
+                  mobile Safari only opens the native picker on a genuine tap on the
+                  input itself, not a showPicker()/focus() call forwarded from a
+                  separate button. */}
               <input
-                ref={dateInputRef}
                 type="date"
                 value={date}
                 max={todayISO()}
                 onChange={(e) => setDate(e.target.value)}
-                tabIndex={-1}
-                className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
+                aria-label="Pick date"
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               />
             </div>
           </div>
