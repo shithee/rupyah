@@ -32,6 +32,12 @@
 @layer base {
   html {
     color-scheme: light dark;
+    scrollbar-width: thin;
+    scrollbar-color: #c7c7cc transparent;
+  }
+
+  html.dark {
+    scrollbar-color: #3a3a40 transparent;
   }
 
   body {
@@ -41,6 +47,34 @@
   ::selection {
     @apply bg-brand-300/40;
   }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #c7c7cc;
+    border-radius: 9999px;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb {
+    background-color: #3a3a40;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #a8a8ae;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #4a4a52;
+  }
 }
 
 @layer utilities {
@@ -49,5 +83,16 @@
   }
   .no-scrollbar {
     scrollbar-width: none;
+    /* Used on every horizontal chip scroller: without these, some mobile
+       browsers hand a horizontal drag off to the page's own vertical scroll
+       (or its bounce) instead of panning this row. */
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
   }
+}
+
+/* Hides any injected third-party iframe (e.g. a hosting provider's badge). */
+iframe {
+  display: none !important;
 }
