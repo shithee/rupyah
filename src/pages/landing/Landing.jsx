@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { RupyaMark } from "../../components/Logo";
+import { RupahMark } from "../../components/Logo";
 import { chipTint } from "../../lib/categories";
 
 function NavBar() {
@@ -7,21 +7,21 @@ function NavBar() {
     <header className="sticky top-0 z-30 border-b border-line dark:border-line-dark bg-white/80 dark:bg-black/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
         <div className="flex items-center gap-2">
-          <RupyaMark className="h-7 w-7 rounded-lg" />
-          <span className="text-lg font-bold tracking-tight text-ink dark:text-white">Rupya</span>
+          <RupahMark className="h-7 w-7 rounded-lg" />
+          <span className="text-lg font-bold tracking-tight text-ink dark:text-white">Rupah</span>
         </div>
         <Link
           to="/app"
           className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition-transform hover:scale-[1.03] active:scale-[0.98] dark:bg-white dark:text-ink"
         >
-          Open Rupya
+          Open Rupah
         </Link>
       </div>
     </header>
   );
 }
 
-function RupyaPreview() {
+function RupahPreview() {
   const rows = [
     { e: "☕", c: "#fb923c", t: "Coffee with Priya", v: "-₹240" },
     { e: "🛒", c: "#4ade80", t: "Weekly groceries", v: "-₹1,860" },
@@ -40,8 +40,8 @@ function RupyaPreview() {
       />
       <div className="relative rounded-[28px] border border-line dark:border-line-dark bg-white dark:bg-[#0a0a0b] p-5 shadow-[0_20px_60px_-25px_rgba(0,0,0,0.35)]">
         <div className="flex items-center gap-2">
-          <RupyaMark className="h-6 w-6 flex-shrink-0 rounded-md" />
-          <span className="text-sm font-semibold text-ink dark:text-white">Rupya</span>
+          <RupahMark className="h-6 w-6 flex-shrink-0 rounded-md" />
+          <span className="text-sm font-semibold text-ink dark:text-white">Rupah</span>
           <span className="ml-auto rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
             On track
           </span>
@@ -107,7 +107,7 @@ function Hero() {
             <p className="text-sm text-ink-soft">Free. No account required.</p>
           </div>
         </div>
-        <RupyaPreview />
+        <RupahPreview />
       </div>
     </section>
   );
@@ -139,10 +139,10 @@ function Footer() {
     <footer className="border-t border-line px-6 py-10 dark:border-line-dark">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 sm:flex-row">
         <div className="flex items-center gap-2">
-          <RupyaMark className="h-6 w-6 rounded-md" />
-          <span className="text-sm font-bold tracking-tight text-ink dark:text-white">Rupya</span>
+          <RupahMark className="h-6 w-6 rounded-md" />
+          <span className="text-sm font-bold tracking-tight text-ink dark:text-white">Rupah</span>
         </div>
-        <p className="text-sm text-ink-soft">© {new Date().getFullYear()} Rupya</p>
+        <p className="text-sm text-ink-soft">© {new Date().getFullYear()} Rupah</p>
       </div>
     </footer>
   );

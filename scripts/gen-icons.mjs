@@ -5,7 +5,7 @@ import path from "path";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(__dirname, "..", "public", "icons");
-const SOURCE = path.join(__dirname, "assets", "rupya-mark-source.png");
+const SOURCE = path.join(__dirname, "assets", "rupah-mark-source.png");
 mkdirSync(OUT, { recursive: true });
 
 // The source is a full-bleed square (flat background, centered glyph with

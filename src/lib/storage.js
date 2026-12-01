@@ -1,4 +1,4 @@
-const PREFIX = "rupya";
+const PREFIX = "rupah";
 
 export function readJSON(key, fallback) {
   try {

@@ -4,7 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import { useExpenses } from "../context/ExpenseContext";
 import { COUNTRIES, DEFAULT_COUNTRY } from "../../../lib/currencies";
 import { DEFAULT_CATEGORIES, chipTint } from "../../../lib/categories";
-import { RupyaMark } from "../../../components/Logo";
+import { RupahMark } from "../../../components/Logo";
 import Modal from "../components/Modal";
 import CategoryEditorForm from "../components/CategoryEditorForm";
 
@@ -19,8 +19,8 @@ function BrandPanel() {
         style={{ background: "radial-gradient(circle, #fb923c, #dc2626 70%, transparent 75%)" }}
       />
       <div className="flex items-center gap-2">
-        <RupyaMark className="h-8 w-8 rounded-lg" />
-        <span className="text-lg font-bold tracking-tight">Rupya</span>
+        <RupahMark className="h-8 w-8 rounded-lg" />
+        <span className="text-lg font-bold tracking-tight">Rupah</span>
       </div>
       <div>
         <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight">
@@ -133,8 +133,8 @@ export default function Onboarding() {
           {step === 0 && (
             <div className="flex flex-1 flex-col lg:block">
               <div className="flex flex-1 flex-col items-center justify-center text-center lg:block lg:text-left">
-                <RupyaMark className="mb-6 h-20 w-20 rounded-[28px] lg:hidden" />
-                <h1 className="text-2xl font-extrabold text-ink dark:text-white">Welcome to Rupya</h1>
+                <RupahMark className="mb-6 h-20 w-20 rounded-[28px] lg:hidden" />
+                <h1 className="text-2xl font-extrabold text-ink dark:text-white">Welcome to Rupah</h1>
                 <p className="mt-3 max-w-xs text-ink-soft lg:max-w-none">
                   A fast, no-fuss way to log what you spend and see where it goes. Takes under a minute to set up.
                 </p>

@@ -198,7 +198,7 @@ export default function Settings() {
     const { start, end } = getExportRange(exportRange);
     const rows = expenses.filter((e) => e.date >= start && e.date <= end);
     const csv = expensesToCsv(rows, categoryById);
-    downloadCsv(`rupya-expenses-${exportRange.replace(/\s+/g, "-").toLowerCase()}.csv`, csv);
+    downloadCsv(`rupah-expenses-${exportRange.replace(/\s+/g, "-").toLowerCase()}.csv`, csv);
     setShowExport(false);
   }
 

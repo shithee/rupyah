@@ -4,7 +4,7 @@ import { DEFAULT_CATEGORIES } from "../../../lib/categories";
 import { DEFAULT_COUNTRY } from "../../../lib/currencies";
 import { todayISO } from "../../../lib/dates";
 
-const NS = "rupya";
+const NS = "rupah";
 
 const DEFAULT_SETTINGS = {
   onboarded: false,

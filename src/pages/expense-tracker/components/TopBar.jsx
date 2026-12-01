@@ -1,7 +1,7 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Plus, PieChart, Receipt, Settings2 } from "lucide-react";
 import { useExpenses } from "../context/ExpenseContext";
-import { RupyaMark } from "../../../components/Logo";
+import { RupahMark } from "../../../components/Logo";
 
 const TITLES = {
   "/app": "Expenses",
@@ -12,14 +12,14 @@ const TITLES = {
 export default function TopBar() {
   const location = useLocation();
   const { settings } = useExpenses();
-  const title = TITLES[location.pathname] || "Rupya";
+  const title = TITLES[location.pathname] || "Rupah";
   const onSettings = location.pathname === "/app/settings";
 
   return (
     <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-5 lg:hidden">
       <div>
         <p className="text-[11px] font-medium uppercase tracking-wide text-ink-soft">
-          {settings.name ? `Hi, ${settings.name}` : "Rupya"}
+          {settings.name ? `Hi, ${settings.name}` : "Rupah"}
         </p>
         <h1 className="text-xl font-bold text-ink dark:text-white">{title}</h1>
       </div>
@@ -63,8 +63,8 @@ export function DesktopNav() {
   return (
     <header className="hidden grid-cols-3 items-center border-b border-line px-8 py-3.5 dark:border-line-dark lg:grid">
       <div className="flex items-center gap-2 justify-self-start">
-        <RupyaMark className="h-7 w-7 rounded-lg" />
-        <span className="text-base font-bold tracking-tight text-ink dark:text-white">Rupya</span>
+        <RupahMark className="h-7 w-7 rounded-lg" />
+        <span className="text-base font-bold tracking-tight text-ink dark:text-white">Rupah</span>
       </div>
       <nav className="flex items-center justify-center gap-1">
         <DesktopNavLink to="/app" end icon={Receipt} label="Expenses" />

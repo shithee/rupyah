@@ -13,7 +13,7 @@ export default defineConfig({
       // The manifest is a static file in public/, linked directly from index.html,
       // instead of this plugin's usual auto-generated manifest.
       manifest: false,
-      includeAssets: ['favicon.svg', 'manifest-rupya.webmanifest'],
+      includeAssets: ['favicon.svg', 'manifest-rupah.webmanifest'],
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
       },
