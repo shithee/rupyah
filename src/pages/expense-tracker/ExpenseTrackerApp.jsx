@@ -7,6 +7,7 @@ import { filterByDateRange, sumAmount } from "../../lib/analytics";
 import { formatAmount } from "../../lib/currencies";
 import TopBar, { DesktopNav } from "./components/TopBar";
 import BottomNav from "./components/BottomNav";
+import IOSInstallHint from "./components/IOSInstallHint";
 import Onboarding from "./onboarding/Onboarding";
 import History from "./History";
 import Settings from "./Settings";
@@ -79,6 +80,7 @@ function AppChrome() {
     <Frame>
       <TopBar />
       <DesktopNav />
+      <IOSInstallHint />
       <div className={`flex-1 overflow-y-auto ${showTotalBar ? "pb-40" : "pb-24"} lg:pb-10`}>
         <div className="lg:mx-auto lg:w-full lg:max-w-3xl lg:px-8 lg:py-6">
           <Routes>

@@ -96,3 +96,12 @@
 iframe {
   display: none !important;
 }
+
+/* Recharts puts a focusable tabIndex on its SVG surface for keyboard a11y;
+   tapping/clicking it triggers the browser's default focus outline, which
+   shows up as a stray rectangle around the chart. */
+.recharts-wrapper:focus,
+.recharts-wrapper *:focus,
+.recharts-surface:focus {
+  outline: none;
+}
