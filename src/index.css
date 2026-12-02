@@ -34,6 +34,7 @@
     color-scheme: light dark;
     scrollbar-width: thin;
     scrollbar-color: #c7c7cc transparent;
+    -webkit-text-size-adjust: 100%;
   }
 
   html.dark {
