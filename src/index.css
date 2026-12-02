@@ -92,6 +92,18 @@
   }
 }
 
+/* iOS Safari auto-zooms the page when a focused input's font-size is under
+   16px. Several inputs here use text-sm (14px); override just the font-size
+   below the phone-card breakpoint rather than bumping every input's class,
+   since Tailwind's class-based font-size otherwise wins on specificity. */
+@media (max-width: 1023px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 /* Hides any injected third-party iframe (e.g. a hosting provider's badge). */
 iframe {
   display: none !important;
